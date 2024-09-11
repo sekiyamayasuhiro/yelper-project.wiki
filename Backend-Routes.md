@@ -1,533 +1,954 @@
 ## USER AUTHENTICATION/AUTHORIZATION
 
+### Authenticate User
+
+Checks if the current user is authenticated.
+
+-   **Require Authentication**: false
+-   **Request**
+    -   **Method**: GET
+    -   **URL**: `/api/auth/`
+    -   **Body**: none
+-   **Successful Response**
+    -   **Status Code**: 200
+    -   **Headers**:
+        -   Content-Type: application/json
+    -   **Body**:
+        ```json
+        {
+            "id": 1,
+            "first_name": "John",
+            "last_name": "Doe",
+            "email": "johndoe@example.com"
+        }
+        ```
+-   **Error Response**
+    -   **Status Code**: 401 Unauthorized
+    -   **Body**:
+        ```json
+        {
+            "errors": {
+                "message": "Unauthorized"
+            }
+        }
+        ```
+
+---
+
+### Login User
+
+Logs a user into the system.
+
+-   **Require Authentication**: false
+-   **Request**
+    -   **Method**: POST
+    -   **URL**: `/api/auth/login`
+    -   **Headers**:
+        -   Content-Type: application/json
+    -   **Body**:
+        ```json
+        {
+            "email": "johndoe@example.com",
+            "password": "password123"
+        }
+        ```
+-   **Successful Response**
+    -   **Status Code**: 200
+    -   **Headers**:
+        -   Content-Type: application/json
+    -   **Body**:
+        ```json
+        {
+            "id": 1,
+            "first_name": "John",
+            "last_name": "Doe",
+            "email": "johndoe@example.com",
+            "username": "johndoe"
+        }
+        ```
+-   **Error Response**
+    -   **Status Code**: 401 Unauthorized
+    -   **Body**:
+        ```json
+        {
+            "errors": {
+                "email": "Invalid email or password"
+            }
+        }
+        ```
+
+---
+
+### Logout User
+
+Logs out the currently authenticated user.
+
+-   **Require Authentication**: true
+-   **Request**
+    -   **Method**: GET
+    -   **URL**: `/api/auth/logout`
+    -   **Body**: none
+-   **Successful Response**
+    -   **Status Code**: 200
+    -   **Headers**:
+        -   Content-Type: application/json
+    -   **Body**:
+        ```json
+        {
+            "message": "User logged out"
+        }
+        ```
+
+---
+
+### Sign Up User
+
+Creates a new user and logs them in.
+
+-   **Require Authentication**: false
+-   **Request**
+    -   **Method**: POST
+    -   **URL**: `/api/auth/signup`
+    -   **Headers**:
+        -   Content-Type: application/json
+    -   **Body**:
+        ```json
+        {
+            "first_name": "John",
+            "last_name": "Doe",
+            "username": "johndoe",
+            "email": "johndoe@example.com",
+            "password": "password123"
+        }
+        ```
+-   **Successful Response**
+    -   **Status Code**: 201
+    -   **Headers**:
+        -   Content-Type: application/json
+    -   **Body**:
+        ```json
+        {
+            "id": 1,
+            "first_name": "John",
+            "last_name": "Doe",
+            "email": "johndoe@example.com",
+            "username": "johndoe"
+        }
+        ```
+-   **Error Response**
+    -   **Status Code**: 401 Unauthorized
+    -   **Body**:
+        ```json
+        {
+            "errors": {
+                "email": "Email already exists",
+                "username": "Username already exists"
+            }
+        }
+        ```
+
+---
+
+### Unauthorized Access
+
+Returns an unauthorized JSON response when authentication fails.
+
+-   **Require Authentication**: false
+-   **Request**
+    -   **Method**: GET
+    -   **URL**: `/api/auth/unauthorized`
+    -   **Body**: none
+-   **Error Response**
+    -   **Status Code**: 401 Unauthorized
+    -   **Body**:
+        ```json
+        {
+            "errors": {
+                "message": "Unauthorized"
+            }
+        }
+        ```
+
+---
 
 ## BUSINESSES
 
-### Get all Businesses
-Returns all the businesses
+### Get All Businesses
 
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /api/businesses
-  * Body: none
+Fetches a list of all businesses in the platform.
 
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-      ```json
-    {
-      'Businesses':
-          [
+-   **Require Authentication**: false
+-   **Request**
+    -   **Method**: GET
+    -   **URL**: `/api/businesses`
+    -   **Body**: none
+-   **Successful Response**
+    -   **Status Code**: 200
+    -   **Headers**:
+        -   Content-Type: application/json
+    -   **Body**:
+        ```json
+        {
+            "Businesses": [
+                {
+                    "id": 1,
+                    "owner_id": 2,
+                    "name": "Lazy Gym",
+                    "address": "123 Hello St",
+                    "city": "San Mateo",
+                    "state": "CA",
+                    "country": "USA",
+                    "postal_code": "94403",
+                    "lat": 37.53,
+                    "lng": -122.3,
+                    "category": "Gyms",
+                    "phone_number": "415-123-4567",
+                    "website": "www.lazygym.com",
+                    "description": "Welcome to Lazy Gym!",
+                    "price": 3,
+                    "created_at": "2023-09-10T00:00:00",
+                    "updated_at": "2023-09-10T00:00:00",
+                    "images": [
+                        {
+                            "id": 1,
+                            "url": "https://example.com/image1.jpg"
+                        }
+                    ],
+                    "reviews": [
+                        {
+                            "id": 1,
+                            "user_id": 1,
+                            "rating": 5,
+                            "review_text": "Great gym!"
+                        }
+                    ],
+                    "avgRating": 5.0,
+                    "numReviews": 1,
+                    "firstReviewText": "Great gym!"
+                }
+            ]
+        }
+        ```
+
+---
+
+### Get Business by ID
+
+Fetches detailed information about a specific business.
+
+-   **Require Authentication**: false
+-   **Request**
+    -   **Method**: GET
+    -   **URL**: `/api/businesses/:business_id`
+    -   **Body**: none
+-   **Successful Response**
+    -   **Status Code**: 200
+    -   **Headers**:
+        -   Content-Type: application/json
+    -   **Body**:
+        ```json
+        {
+            "id": 1,
+            "owner_id": 2,
+            "name": "Lazy Gym",
+            "address": "123 Hello St",
+            "city": "San Mateo",
+            "state": "CA",
+            "country": "USA",
+            "postal_code": "94403",
+            "lat": 37.53,
+            "lng": -122.3,
+            "category": "Gyms",
+            "phone_number": "415-123-4567",
+            "website": "www.lazygym.com",
+            "description": "Welcome to Lazy Gym!",
+            "price": 3,
+            "created_at": "2023-09-10T00:00:00",
+            "updated_at": "2023-09-10T00:00:00",
+            "images": [
+                {
+                    "id": 1,
+                    "url": "https://example.com/image1.jpg"
+                }
+            ],
+            "reviews": [
+                {
+                    "id": 1,
+                    "user_id": 1,
+                    "rating": 5,
+                    "review_text": "Great gym!"
+                }
+            ],
+            "avgRating": 5.0,
+            "numReviews": 1,
+            "firstReviewText": "Great gym!"
+        }
+        ```
+-   **Error Response**
+    -   **Status Code**: 404 Not Found
+    -   **Body**:
+        ```json
+        {
+            "message": "Business not found"
+        }
+        ```
+
+---
+
+### Create Business
+
+Creates a new business in the platform.
+
+-   **Require Authentication**: true
+-   **Request**
+    -   **Method**: POST
+    -   **URL**: `/api/businesses`
+    -   **Headers**:
+        -   Content-Type: application/json
+    -   **Body**:
+        ```json
+        {
+            "name": "Lazy Gym",
+            "address": "123 Hello St",
+            "city": "San Mateo",
+            "state": "CA",
+            "country": "USA",
+            "postal_code": "94403",
+            "lat": 37.53,
+            "lng": -122.3,
+            "category": "Gyms",
+            "phone_number": "415-123-4567",
+            "website": "www.lazygym.com",
+            "description": "Welcome to Lazy Gym!",
+            "price": 3
+        }
+        ```
+-   **Successful Response**
+    -   **Status Code**: 201
+    -   **Headers**:
+        -   Content-Type: application/json
+    -   **Body**:
+        ```json
+        {
+            "id": 1,
+            "owner_id": 2,
+            "name": "Lazy Gym",
+            "address": "123 Hello St",
+            "city": "San Mateo",
+            "state": "CA",
+            "country": "USA",
+            "postal_code": "94403",
+            "lat": 37.53,
+            "lng": -122.3,
+            "category": "Gyms",
+            "phone_number": "415-123-4567",
+            "website": "www.lazygym.com",
+            "description": "Welcome to Lazy Gym!",
+            "price": 3,
+            "created_at": "2023-09-10T00:00:00",
+            "updated_at": "2023-09-10T00:00:00",
+            "images": [],
+            "reviews": [],
+            "avgRating": null,
+            "numReviews": 0,
+            "firstReviewText": null
+        }
+        ```
+-   **Error Response**
+    -   **Status Code**: 400 Bad Request
+    -   **Body**:
+        ```json
+        {
+            "errors": {
+                "name": "Name is required",
+                "address": "Address is required"
+            }
+        }
+        ```
+
+---
+
+### Edit Business
+
+Updates the details of an existing business.
+
+-   **Require Authentication**: true
+-   **Require Authorization**: Business must belong to the current user.
+-   **Request**
+    -   **Method**: PUT
+    -   **URL**: `/api/businesses/:business_id`
+    -   **Headers**:
+        -   Content-Type: application/json
+    -   **Body**:
+        ```json
+        {
+            "name": "Updated Gym Name",
+            "address": "456 Updated St",
+            "city": "San Mateo",
+            "state": "CA",
+            "country": "USA",
+            "postal_code": "94403",
+            "lat": 37.53,
+            "lng": -122.3,
+            "category": "Gyms",
+            "phone_number": "415-123-4567",
+            "website": "www.updatedgym.com",
+            "description": "Updated description",
+            "price": 4
+        }
+        ```
+-   **Successful Response**
+    -   **Status Code**: 200
+    -   **Body**:
+        ```json
+        {
+            "id": 1,
+            "owner_id": 2,
+            "name": "Updated Gym Name",
+            "address": "456 Updated St",
+            "city": "San Mateo",
+            "state": "CA",
+            "country": "USA",
+            "postal_code": "94403",
+            "lat": 37.53,
+            "lng": -122.3,
+            "category": "Gyms",
+            "phone_number": "415-123-4567",
+            "website": "www.updatedgym.com",
+            "description": "Updated description",
+            "price": 4,
+            "created_at": "2023-09-10T00:00:00",
+            "updated_at": "2023-09-11T00:00:00",
+            "images": [
+                {
+                    "id": 1,
+                    "url": "https://example.com/image1.jpg"
+                }
+            ],
+            "reviews": [
+                {
+                    "id": 1,
+                    "user_id": 1,
+                    "rating": 5,
+                    "review_text": "Great gym!"
+                }
+            ],
+            "avgRating": 5.0,
+            "numReviews": 1,
+            "firstReviewText": "Great gym!"
+        }
+        ```
+-   **Error Response**
+    -   **Status Code**: 404 Not Found
+    -   **Body**:
+        ```json
+        {
+            "message": "Business not found"
+        }
+        ```
+    -   **Status Code**: 403 Forbidden
+    -   **Body**:
+        ```json
+        {
+            "message": "Forbidden"
+        }
+        ```
+
+### Delete Business
+
+Deletes a business from the platform.
+
+-   **Require Authentication**: true
+-   **Require Authorization**: Business must belong to the current user.
+-   **Request**
+    -   **Method**: DELETE
+    -   **URL**: `/api/businesses/:business_id`
+    -   **Body**: none
+-   **Successful Response**
+    -   **Status Code**: 200
+    -   **Body**:
+        ```json
+        {
+            "message": "Successfully deleted"
+        }
+        ```
+-   **Error Response**
+    -   **Status Code**: 404 Not Found
+    -   **Body**:
+        ```json
+        {
+            "message": "Business not found"
+        }
+        ```
+
+---
+
+### Search Businesses
+
+Fetches businesses based on search parameters like name, category, and price.
+
+-   **Require Authentication**: false
+-   **Request**
+    -   **Method**: GET
+    -   **URL**: `/api/businesses/search`
+    -   **Query Parameters**:
+        -   `name` (optional): Search for businesses by name.
+        -   `category` (optional): Filter businesses by category.
+        -   `price` (optional): Filter businesses by price level.
+-   **Successful Response**
+    -   **Status Code**: 200
+    -   **Body**:
+        ```json
+        [
             {
-              "address": "123 Hello St",
-              "category": "Gyms",
-              "city": "San Mateo",
-              "country": "USA",
-              "created_at": "Wed, 08 May 2024 03:24:56 GMT",
-              "description": "Welcome to Lazy Gym!",
-              "id": 1,
-              "lat": 1,
-              "lng": 10,
-              "name": "Lazy Gym",
-              "owner_id": 1,
-              "phone_number": "415-123-4567",
-              "postal_code": 94403,
-              "price": "3.00",
-              "state": "CA",
-              "updated_at": "Wed, 08 May 2024 03:24:56 GMT",
-              "website": "www.lazygym.com"
+                "id": 1,
+                "name": "Lazy Gym",
+                "category": "Gyms",
+                "price": 3
             },
             {
-              "address": "123 Hi St",
-              "category": "Restaurants",
-              "city": "San Francisco",
-              "country": "USA",
-              "created_at": "Wed, 08 May 2024 03:24:56 GMT",
-              "description": "Welcome to Ramen Nag!",
-              "id": 2,
-              "lat": 1,
-              "lng": 10,
-              "name": "Ramen Nag",
-              "owner_id": 2,
-              "phone_number": "415-123-0000",
-              "postal_code": 94110,
-              "price": "2.00",
-              "state": "CA",
-              "updated_at": "Wed, 08 May 2024 03:24:56 GMT",
-              "website": "www.ramennag.com"
+                "id": 2,
+                "name": "Ramen Nag",
+                "category": "Restaurants",
+                "price": 2
+            }
+        ]
+        ```
+
+---
+
+### Get Reviews for a Business
+
+Fetches all reviews for a specific business by its ID.
+
+-   **Require Authentication**: false
+-   **Request**
+    -   **Method**: GET
+    -   **URL**: `/api/businesses/:business_id/reviews`
+    -   **Body**: none
+-   **Successful Response**
+    -   **Status Code**: 200
+    -   **Body**:
+        ```json
+        [
+            {
+                "id": 1,
+                "user_id": 1,
+                "rating": 5,
+                "review_text": "Great gym!",
+                "yelper_name": "John"
             },
             {
-              "address": "123 High St",
-              "category": "Coffee",
-              "city": "San Francisco",
-              "country": "USA",
-              "created_at": "Wed, 08 May 2024 03:24:56 GMT",
-              "description": "Welcome to Pink Bottle!",
-              "id": 3,
-              "lat": 1,
-              "lng": 10,
-              "name": "Pink Bottle",
-              "owner_id": 3,
-              "phone_number": "415-123-1111",
-              "postal_code": 94110,
-              "price": "1.00",
-              "state": "CA",
-              "updated_at": "Wed, 08 May 2024 03:24:56 GMT",
-              "website": "www.pinkbottle.com"
-              }
+                "id": 2,
+                "user_id": 2,
+                "rating": 4,
+                "review_text": "Nice equipment.",
+                "yelper_name": "Jane"
+            }
+        ]
+        ```
 
-          ]
-    }
+---
 
-    ```
+### Create Review for Business
 
-### Get details of a Business by id
-Returns the details of a business specified by its id.
+Creates a new review for a specific business.
 
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /api/businesses/:business_id
-  * Body: none
+-   **Require Authentication**: true
+-   **Request**
+    -   **Method**: POST
+    -   **URL**: `/api/businesses/:business_id/reviews`
+    -   **Headers**:
+        -   Content-Type: application/json
+    -   **Body**:
+        ```json
+        {
+            "rating": 5,
+            "review_text": "Great gym!"
+        }
+        ```
+-   **Successful Response**
+    -   **Status Code**: 201
+    -   **Body**:
+        ```json
+        {
+            "id": 1,
+            "user_id": 1,
+            "business_id": 1,
+            "rating": 5,
+            "review_text": "Great gym!"
+        }
+        ```
+-   **Error Response**
+    -   **Status Code**: 400 Bad Request
+    -   **Body**:
+        ```json
+        {
+            "errors": {
+                "rating": "Rating is required",
+                "review_text": "Review text is required"
+            }
+        }
+        ```
 
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+---
 
-### Create a Business
-Creates and returns a new business
+### Get Business Images
 
-* Require Authentication: true
-* Request
-  * Method: POST
-  * URL: /api/businesses
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+Fetches all images for a specific business.
 
-  * Successful Response
-  * Status Code: 201
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+-   **Require Authentication**: false
+-   **Request**
+    -   **Method**: GET
+    -   **URL**: `/api/businesses/:business_id/images`
+    -   **Body**: none
+-   **Successful Response**
+    -   **Status Code**: 200
+    -   **Body**:
+        ```json
+        [
+            {
+                "id": 1,
+                "url": "https://example.com/image1.jpg"
+            },
+            {
+                "id": 2,
+                "url": "https://example.com/image2.jpg"
+            }
+        ]
+        ```
 
-  * Error Response: Body validation error
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+---
 
-### Add an Image to a Business based on the Business' id
-Create and return a new image for a business specified by id.
+### Add Image to Business
 
-* Require Authentication: true
-* Request
-  * Method: POST
-  * URL: /api/businesses/:business_id/images
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+Uploads an image for a specific business.
 
-  * Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+-   **Require Authentication**: true
+-   **Request**
+    -   **Method**: POST
+    -   **URL**: `/api/businesses/:business_id/images`
+    -   **Headers**:
+        -   Content-Type: application/json
+    -   **Body**:
+        ```json
+        {
+            "url": "https://example.com/image.jpg"
+        }
+        ```
+-   **Successful Response**
+    -   **Status Code**: 201
+    -   **Body**:
+        ```json
+        {
+            "id": 1,
+            "url": "https://example.com/image.jpg"
+        }
+        ```
+-   **Error Response**
+    -   **Status Code**: 400 Bad Request
+    -   **Body**:
+        ```json
+        {
+            "errors": {
+                "url": "Image URL is required"
+            }
+        }
+        ```
 
-  * Error response: Couldn't find a Spot with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+---
 
-### Edit a Business
-Updates and returns an existing business
+### Get Current User’s Businesses
 
-* Require Authentication: true
-* Require proper authorization: Business must belong to the current user
-* Request
-  * Method: PUT
-  * URL: /api/businesses/:business_id
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+Fetches all businesses owned by the currently authenticated user.
 
-  * Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+-   **Require Authentication**: true
+-   **Request**
+    -   **Method**: GET
+    -   **URL**: `/api/businesses/user_businesses`
+    -   **Body**: none
+-   **Successful Response**
+    -   **Status Code**: 200
+    -   **Body**:
+        ```json
+        [
+            {
+                "id": 1,
+                "name": "Lazy Gym",
+                "address": "123 Hello St",
+                "city": "San Mateo",
+                "state": "CA",
+                "category": "Gyms"
+            }
+        ]
+        ```
 
-  * Error Response: Body validation error
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+---
 
-  * Error response: Couldn't find a Business with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+### Upload Business Image to AWS (Optional)
 
-    ```json
-    {
-      "message": "Business couldn't be found"
-    }
+Uploads an image to AWS S3 for a specific business.
 
+-   **Require Authentication**: true
+-   **Request**
+    -   **Method**: POST
+    -   **URL**: `/api/businesses/:business_id/images/upload`
+    -   **Body**: FormData containing the image file.
+-   **Successful Response**
+    -   **Status Code**: 200
+    -   **Body**:
+        ```json
+        {
+            "message": "Image uploaded successfully",
+            "url": "https://s3.amazonaws.com/yourbucket/image.jpg"
+        }
+        ```
+-   **Error Response**
+    -   **Status Code**: 400 Bad Request
+    -   **Body**:
+        ```json
+        {
+            "error": "Unexpected error occurred"
+        }
+        ```
 
-
-### Delete a Business
-Deletes an existing business
-
-* Require Authentication: true
-* Require proper authorization: Business must belong to the current user
-* Request
-  * Method: DELETE
-  * URL: /api/businesses/:business_id
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Successfully deleted"
-    }
-    ```
-
-* Error response: Couldn't find a Business with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Business couldn't be found"
-    }
-    ```
-
+---
 
 ## REVIEWS
 
-### Get all Reviews of the Current User
-Returns all the reviews written by the current user.
+### Get All Reviews
 
-* Require Authentication: true
-* Request
-  * Method: GET
-  * URL: /api/reviews/current
-  * Body: none
+Fetches a list of all reviews in the platform.
 
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+-   **Require Authentication**: false
+-   **Request**
+    -   **Method**: GET
+    -   **URL**: `/api/reviews`
+    -   **Body**: none
+-   **Successful Response**
+    -   **Status Code**: 200
+    -   **Headers**:
+        -   Content-Type: application/json
+    -   **Body**:
+        ```json
+        [
+            {
+                "id": 1,
+                "user_id": 1,
+                "business_id": 1,
+                "rating": 5,
+                "review_text": "Great place!",
+                "created_at": "2023-09-10T00:00:00",
+                "updated_at": "2023-09-10T00:00:00",
+                "yelper_name": "John D.",
+                "business": "Lazy Gym",
+                "price": 3,
+                "category": "Gyms"
+            }
+        ]
+        ```
 
-### Get all Reviews by a Business' id
-Returns all the reviews that belong to a business specified by id.
+---
 
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /api/businesses/:business_id/reviews
-  * Body: none
+### Get Current User’s Reviews
 
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+Fetches all reviews written by the currently logged-in user.
 
-* Error response: Couldn't find a Business with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+-   **Require Authentication**: true
+-   **Request**
+    -   **Method**: GET
+    -   **URL**: `/api/reviews/current`
+    -   **Body**: none
+-   **Successful Response**
+    -   **Status Code**: 200
+    -   **Body**:
+        ```json
+        [
+            {
+                "id": 1,
+                "user_id": 1,
+                "business_id": 1,
+                "rating": 5,
+                "review_text": "Great place!",
+                "created_at": "2023-09-10T00:00:00",
+                "updated_at": "2023-09-10T00:00:00",
+                "yelper_name": "John D.",
+                "business": {
+                    "name": "Lazy Gym",
+                    "category": "Gyms",
+                    "address": "San Mateo, CA",
+                    "url": "https://example.com/image1.jpg"
+                }
+            }
+        ]
+        ```
 
-    ```json
-    {
-      "message": "Business couldn't be found"
-    }
-    ```
+---
 
+### Update Review
 
-### Create a Review for a Business based on the Business' id
-Create and return a new review for a business specified by id.
+Updates an existing review written by the currently logged-in user.
 
-* Require Authentication: true
-* Request
-  * Method: POST
-  * URL: /api/businesses/:business_id/reviews
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+-   **Require Authentication**: true
+-   **Request**
+    -   **Method**: PUT
+    -   **URL**: `/api/reviews/:review_id`
+    -   **Headers**:
+        -   Content-Type: application/json
+    -   **Body**:
+        ```json
+        {
+            "rating": 4,
+            "review_text": "Nice place!"
+        }
+        ```
+-   **Successful Response**
+    -   **Status Code**: 200
+    -   **Body**:
+        ```json
+        {
+            "id": 1,
+            "user_id": 1,
+            "business_id": 1,
+            "rating": 4,
+            "review_text": "Nice place!",
+            "created_at": "2023-09-10T00:00:00",
+            "updated_at": "2023-09-11T00:00:00",
+            "yelper_name": "John D."
+        }
+        ```
+-   **Error Response**
+    -   **Status Code**: 400 Bad Request
+    -   **Body**:
+        ```json
+        {
+            "errors": {
+                "rating": "Rating is required",
+                "review_text": "Review text is required"
+            }
+        }
+        ```
+    -   **Status Code**: 404 Not Found
+    -   **Body**:
+        ```json
+        {
+            "message": "Review could not be found"
+        }
+        ```
+    -   **Status Code**: 403 Unauthorized
+    -   **Body**:
+        ```json
+        {
+            "message": "Unauthorized"
+        }
+        ```
 
-* Successful Response
-  * Status Code: 201
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+---
 
-* Error Response: Body validation errors
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+### Delete Review
 
-* Error response: Couldn't find a Business with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+Deletes an existing review written by the currently logged-in user.
 
-    ```json
-    {
-      "message": "Business couldn't be found"
-    }
-    ```
+-   **Require Authentication**: true
+-   **Request**
+    -   **Method**: DELETE
+    -   **URL**: `/api/reviews/:review_id`
+    -   **Body**: none
+-   **Successful Response**
+    -   **Status Code**: 200
+    -   **Body**:
+        ```json
+        {
+            "message": "Successfully deleted"
+        }
+        ```
+-   **Error Response**
+    -   **Status Code**: 404 Not Found
+    -   **Body**:
+        ```json
+        {
+            "message": "Review could not be found"
+        }
+        ```
+    -   **Status Code**: 403 Unauthorized
+    -   **Body**:
+        ```json
+        {
+            "message": "Unauthorized"
+        }
+        ```
 
-* Error response: Review from the current user already exists for the Business
-  * Status Code: 500
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "User already has a review for this business"
-    }
-
-### Add an Image to a Review based on the Review's id
-Create and return a new image for a review specified by id.
-
-* Require Authentication: true
-* Require proper authorization: Review must belong to the current user
-* Request
-  * Method: POST
-  * URL: /api/reviews/:review_id/images
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "url": "image url"
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "url": "image url"
-    }
-    ```
-
-* Error response: Couldn't find a Review with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Review couldn't be found"
-    }
-    ```
-
-### Edit a Review
-Update and return an existing review.
-
-* Require Authentication: true
-* Require proper authorization: Review must belong to the current user
-* Request
-  * Method: PUT
-  * URL: /api/reviews/:review_id
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-* Error Response: Body validation errors
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-* Error response: Couldn't find a Review with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Review couldn't be found"
-    }
-    ```
-
-### Delete a Review
-Delete an existing review.
-
-* Require Authentication: true
-* Require proper authorization: Review must belong to the current user
-* Request
-  * Method: DELETE
-  * URL: /api/reviews/:review_id
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Successfully deleted"
-    }
-    ```
-
-* Error response: Couldn't find a Review with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Review couldn't be found"
-    }
-    ```
-
+---
 
 ## IMAGES
 
-### Get all Images by a Business' id
-Return all images belong to a specific business
-* Request
-    * Method: GET
-    * URL: /api/businesses/:business_id/images
-    * Body: None
+### Get All Images by User
 
-### Delete a Business Image
-Delete an existing image for a Business
+Fetches all images uploaded by a specific user.
 
-* Require Authentication: true
-* Require proper authorization: Business must belong to the current user, or the current user has visited this business
-* Request
-  * Method: DELETE
-  * URL: /api/business-images/:image_id
-  * Body: none
+-   **Require Authentication**: true
+-   **Request**
+    -   **Method**: GET
+    -   **URL**: `/api/users/:userid/images`
+    -   **Body**: none
+-   **Successful Response**
+    -   **Status Code**: 200
+    -   **Headers**:
+        -   Content-Type: application/json
+    -   **Body**:
+        ```json
+        [
+            {
+                "id": 1,
+                "user_id": 1,
+                "business_id": 1,
+                "business_name": "Lazy Gym",
+                "url": "https://example.com/image1.jpg",
+                "created_at": "2023-09-10T00:00:00",
+                "updated_at": "2023-09-10T00:00:00"
+            }
+        ]
+        ```
+-   **Error Response**
+    -   **Status Code**: 403 Unauthorized
+    -   **Body**:
+        ```json
+        {
+            "message": "Unauthorized"
+        }
+        ```
 
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+---
 
-    ```json
-    {
-      "message": "Successfully deleted"
-    }
-    ```
+### Delete Business Image
 
-* Error response: Couldn't find a Business Image with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+Deletes an image that belongs to a specific business and is owned by the currently logged-in user.
 
-    ```json
-    {
-      "message": "Business Image couldn't be found"
-    }
-    ```
-
-### Delete a Review Image
-Delete an existing image for a Review.
-
-* Require Authentication: true
-* Require proper authorization: Review must belong to the current user
-* Request
-  * Method: DELETE
-  * URL: /api/review-images/:image_id
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Successfully deleted"
-    }
-    ```
-
-* Error response: Couldn't find a Review Image with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Review Image couldn't be found"
-    }
-    ```
-
-## SEARCH/ FILTER
-
-### Add Query Filters to Search Business by Name
-Return business filtered by query parameters.
-
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /api/businesses
-  * Query Parameters
-    *
-    *
-* Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-* Error Response: Query parameter validation errors
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-
-### Add Query Filters to Search Business by Category
-Return business filtered by category
-
-### Add Query Filters to Search Business by Price
-Return business filtered by price
+-   **Require Authentication**: true
+-   **Request**
+    -   **Method**: DELETE
+    -   **URL**: `/api/business-images/:image_id`
+    -   **Body**: none
+-   **Successful Response**
+    -   **Status Code**: 200
+    -   **Body**:
+        ```json
+        {
+            "message": "Successfully deleted"
+        }
+        ```
+-   **Error Response**
+    -   **Status Code**: 404 Not Found
+    -   **Body**:
+        ```json
+        {
+            "message": "Image could not be found"
+        }
+        ```
+    -   **Status Code**: 403 Unauthorized
+    -   **Body**:
+        ```json
+        {
+            "message": "Unauthorized"
+        }
+        ```
