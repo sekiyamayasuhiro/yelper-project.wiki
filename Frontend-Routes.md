@@ -1,62 +1,53 @@
-# User-facing routes
+## User-Facing Routes
 
-ㅤ
-## `/`
-### Landing Page
-* Display all businesses
-   * `GET /api/businesses`
-* Display a Search Bar
-* Display Navigation Bar
-* Display a `Create a New Business` link (Link to `/businesses/new`)
+### `/`
+#### Home Page
+- **Description**: Displays recent user reviews and popular business categories.
 
+### `/login`
+#### Login Modal
+- **Description**: Displays a login form and an option to log in as a demo user.
 
-ㅤ
-## `/businesses/business_id`
-### Business Details Page
-* Display the details for this specific Business
-    * `GET /api/businesses/:business_id`
-* Display a `Write a Review` button (Using `CreateReviewModalForm`)
-    * `POST /api/businesses/:business_id/reviews`
-* Display all reviews that belong to this business
-    * `GET /api/businesses/:business_id/reviews`
-    * Every Review comes with `Update` button (Using `UpdateReviewModalForm`)
-        * `PUT /api/reviews/:review_id`
-    * Every Review comes with `Delete` button (Using `DeleteReviewModal`)
-        * `DELETE /api/reviews/:review_id`
+### `/signup`
+#### Signup Modal
+- **Description**: Displays a form to create a new account.
 
-* Display a `View all Images` button that shows all the images that belong to this business (Using `ViewAllImagesModal`)
-    * `GET /api/businesses/:business_id/images`
+### `/businesses`
+#### View Businesses
+- **Description**: Displays a list of all businesses in the platform's database. The list can be filtered by name, category, and/or price.
 
-* Display an `Add more Images` button (Using `CreateImageFormModal`)
-    * `POST /api/businesses/:business_id/images`
-    * Every image comes with `Delete` button (Using `DeleteImageModal`)
-        * `DELETE /api/business-images/:image_id`
+### `/businesses/:businessId`
+#### View Business Details Page
+- **Description**: Displays detailed information about a specific business, including user reviews. Logged-in users can add photos and write reviews. Users can also view all images associated with the business.
 
+### `/businesses/new`
+#### Create Business Page
+- **Description**: Displays a form to submit details for creating a new business.
 
-ㅤ
-ㅤ
-## `/businesses/new`
-### Create a New Business
-* `POST /api/businesses`
+### `/businesses/:businessId/images`
+#### Images Modal
+- **Description**: Displays all images associated with a specific business.
 
+### `/businesses/:businessId/addPhoto`
+#### Add Image Modal
+- **Description**: Allows logged-in users to upload and add a photo to the specific business.
 
-ㅤ
-## `/businesses/current`
-### Manage Business
-* Display all the businesses that belong to the current user
-    * `GET /api/businesses/current`
-* Update the business that belongs to the current user (Link to `/businesses/business_id/edit`)
-    * `PUT /api/businesses/:business_id`
-* Delete the business that belongs to the current user (Using `DeleteBusinessModal`)
-    * `DELETE /api/businesses/:business_id`
+### `/writeareview`
+#### Choose Business to Write a Review
+- **Description**: Displays a list of all businesses. The list can be filtered by name, category, and/or price to choose a business to write a review for.
 
+### `/writeareview/biz/:businessId`
+#### Create Review Page
+- **Description**: Displays a form to write and submit a review for a specific business.
 
-ㅤ
-## `/reviews/current`
-### Manage Reviews
-* Get all the reviews that belong to the current user
-    * `GET /api/reviews/current`
-* Update the review that belongs to the current user (Using `UpdateReviewFormModal`)
-    * `PUT /api/reviews/:review_id`
-* Delete the review that belongs to the current user (Using `DeleteReviewModal`)
-    * `DELETE /api/reviews/:review_id`
+### `/user_details`
+#### User Details Page
+- **Description**: Displays the logged-in user’s profile. Users can access their reviews and uploaded photos from this page.
+
+### `/user_details_reviews_self`
+#### User Reviews Page
+- **Description**: Displays all the reviews written by the logged-in user.
+
+### `/user_local_photos`
+#### User Photos Page
+- **Description**: Displays all the photos uploaded by the logged-in user.
