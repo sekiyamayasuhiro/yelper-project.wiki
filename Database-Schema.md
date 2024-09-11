@@ -1,1 +1,1 @@
-![Group Project Schema](https://github.com/sekiyamayasuhiro/yelper-project/assets/139489224/9966aa9a-237d-4b69-a58f-31b1615f0288)
+![yelper-project-schema](https://github.com/user-attachments/assets/2b320a0e-7666-452c-9bd9-09d04951e3f5)
